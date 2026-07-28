@@ -1,0 +1,35 @@
+{
+  "settings": {
+    "max_tradition_marks": 12,
+    "pulse_duration": 1.15,
+    "confirmation_seconds": 1.8
+  },
+  "colors": {
+    "water": "#5CB8FFFF",
+    "rain": "#5CB8FFFF",
+    "green": "#76F27AFF",
+    "growth": "#76F27AFF",
+    "healing": "#E6B3FFFF",
+    "heal": "#E6B3FFFF",
+    "earth": "#EFB366FF",
+    "terrain": "#EFB366FF",
+    "raise": "#EFB366FF",
+    "lower": "#EFB366FF",
+    "smooth": "#EFB366FF",
+    "ritual": "#D1C2FFFF",
+    "silence": "#B8B8CCDD",
+    "event": "#FF8547FF",
+    "warning": "#FF5533FF",
+    "memory": "#D1C2FFFF",
+    "culture": "#D1C2FFFF",
+    "neutral": "#DBE6DDAA"
+  },
+  "meaning": {
+    "water": "Marcas onduladas perto de poços e depósitos.",
+    "green": "Folhas discretas sobre plantações e casas.",
+    "healing": "Cruz ritual pequena em espaços de cuidado.",
+    "earth": "Triângulos de pedra sobre construções centrais.",
+    "ritual": "Círculos luminosos perto de santuários.",
+    "silence": "Três pontos discretos quando a aldeia duvida ou espera."
+  }
+}

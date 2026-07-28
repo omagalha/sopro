@@ -1,0 +1,56 @@
+{
+  "steps": [
+    {
+      "title": "O mundo acorda",
+      "body": "Arraste para observar a ilha. Dê zoom com a roda do mouse ou pinça. Você não comanda pessoas diretamente; você altera condições do mundo.",
+      "trigger": "time",
+      "seconds": 4.0
+    },
+    {
+      "title": "Primeiro toque na terra",
+      "body": "Use Elevar, Baixar ou Suavizar. Se tentar abaixar terra baixa, molhada, com recurso ou perto de construção, o jogo pedirá um segundo toque de confirmação.",
+      "trigger": "terrain_used"
+    },
+    {
+      "title": "O povo respira",
+      "body": "Observe os habitantes. Eles escolhem tarefas sozinhos: coletar, comer, descansar, construir, plantar ou rezar.",
+      "trigger": "population",
+      "min_population": 10
+    },
+    {
+      "title": "Chame chuva com cuidado",
+      "body": "Use Chuva em uma área seca. Chuva ajuda, mas excesso de água pode virar alagamento e doença.",
+      "trigger": "rain_used"
+    },
+    {
+      "title": "Faça a vida voltar",
+      "body": "Use Verde para recuperar vegetação. Isso pode gerar madeira e alimento, mas ainda depende de solo e água.",
+      "trigger": "growth_used"
+    },
+    {
+      "title": "Marque uma obra",
+      "body": "Sinalize uma Casa, Plantação, Poço ou Santuário. A aldeia decide quem trabalhará na construção.",
+      "trigger": "building_placed"
+    },
+    {
+      "title": "Eventos viram história",
+      "body": "Quando um marcador aparecer, toque nele para ler. No PC, pressione E para forçar um evento de teste.",
+      "trigger": "event_seen"
+    },
+    {
+      "title": "A cultura nasce",
+      "body": "Abra Cultura no HUD ou pressione C. Veja o título divino, doutrina, símbolo, ritual, tabu e grupos de crença que nasceram das suas ações.",
+      "trigger": "culture_opened"
+    },
+    {
+      "title": "Salve a memória",
+      "body": "Use Salvar no HUD ou a tecla S. O mundo, os habitantes, as obras e os eventos ativos serão gravados.",
+      "trigger": "save_done"
+    },
+    {
+      "title": "Leia o diário",
+      "body": "Abra o Diário para ver estado do mundo, memórias recentes, cadeias de eventos e leitura cultural em um painel maior.",
+      "trigger": "journal_opened"
+    }
+  ]
+}

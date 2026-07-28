@@ -1,0 +1,418 @@
+{
+  "settings": {
+    "evaluation_interval": 6.0,
+    "min_records_for_culture_record": 4
+  },
+  "tone_labels": {
+    "gratidao": "gratidão",
+    "temor": "temor",
+    "duvida": "dúvida",
+    "harmonia": "harmonia",
+    "sobrevivencia": "sobrevivência",
+    "equilibrio": "equilíbrio"
+  },
+  "faction_labels": {
+    "devotees": "Círculo dos Devotos",
+    "caretakers": "Zeladores da Ilha",
+    "fearful": "Vozes do Presságio",
+    "skeptics": "Círculo dos Céticos",
+    "wanderers": "Gente da Rotina"
+  },
+  "aspects": {
+    "water": {
+      "label": "água e promessa",
+      "glyph": "≈",
+      "symbols": [
+        "Espiral do Orvalho",
+        "Concha de Chuva",
+        "Olho do Poço"
+      ],
+      "rituals": [
+        "Rito das Águas Baixas",
+        "Canto do Primeiro Orvalho",
+        "Procissão do Balde Cheio"
+      ],
+      "holidays": [
+        "Dia em que o Céu Desceu",
+        "Noite do Poço Acordado"
+      ],
+      "default_doctrine": "A água vem quando o mundo é ouvido, não quando é exigido.",
+      "doctrines": {
+        "gratidao": "A chuva é uma resposta, não uma posse.",
+        "temor": "Quando a água sobe demais, até a bênção aprende a ferir.",
+        "duvida": "Nem toda nuvem prova que alguém nos escuta.",
+        "harmonia": "Água, raiz e aldeia devem respirar no mesmo ritmo.",
+        "sobrevivencia": "Guardar água é guardar amanhã.",
+        "equilibrio": "Chamar chuva exige lembrar para onde ela corre."
+      },
+      "teachings": {
+        "gratidao": "Beba e agradeça; plante e reparta.",
+        "temor": "Não peça ao céu aquilo que o vale não consegue segurar.",
+        "duvida": "Olhe primeiro o rio; só depois nomeie o milagre.",
+        "harmonia": "Poço cheio, campo vivo, povo calmo.",
+        "sobrevivencia": "A primeira tigela pertence aos que não conseguem buscar água.",
+        "equilibrio": "Água parada também guarda perigo."
+      },
+      "taboos": {
+        "temor": "Construir casas em baixadas alagadas é desafiar a memória.",
+        "duvida": "Chamar toda poça de bênção é enganar os filhos.",
+        "sobrevivencia": "Desperdiçar água em dia seco é romper o pacto comum.",
+        "equilibrio": "Bloquear um curso de água sem observar sua volta é imprudência."
+      },
+      "sayings": [
+        "O poço fala baixo, mas sustenta muitos.",
+        "A chuva que salva também testa a aldeia.",
+        "Toda gota escolhe um caminho.",
+        "Poço vazio ensina melhor que promessa cheia.",
+        "Rio forçado encontra outro caminho."
+      ],
+      "tone_sayings": {
+        "temor": [
+          "Quando o céu pesa, corra para terra alta."
+        ],
+        "gratidao": [
+          "Cada tigela cheia deve virar partilha."
+        ],
+        "duvida": [
+          "Talvez a água responda ao chão, não ao céu."
+        ],
+        "sobrevivencia": [
+          "Guarde a gota antes de nomear o milagre."
+        ]
+      }
+    },
+    "green": {
+      "label": "raiz, colheita e retorno da vida",
+      "glyph": "✦",
+      "symbols": [
+        "Folha de Cinza",
+        "Semente de Luz",
+        "Ramo em Espiral"
+      ],
+      "rituals": [
+        "Rito da Semente Acordada",
+        "Dança das Raízes",
+        "Partilha da Primeira Colheita"
+      ],
+      "holidays": [
+        "Dia da Primeira Folha",
+        "Festa do Solo Vivo"
+      ],
+      "default_doctrine": "O verde retorna quando a aldeia não toma mais do que consegue devolver.",
+      "doctrines": {
+        "gratidao": "Toda colheita é dívida com a terra.",
+        "temor": "Floresta ferida cobra em silêncio.",
+        "duvida": "A raiz cresce sem pedir testemunha.",
+        "harmonia": "A aldeia vive enquanto o verde também encontra espaço.",
+        "sobrevivencia": "Semente guardada é fome vencida antes de nascer.",
+        "equilibrio": "Colher exige plantar de novo."
+      },
+      "teachings": {
+        "gratidao": "Separe a primeira cesta para os cansados.",
+        "temor": "Não queime tudo que não compreende.",
+        "duvida": "A vida pode brotar sem nome sagrado.",
+        "harmonia": "Onde há sombra, há descanso; onde há fruto, há futuro.",
+        "sobrevivencia": "Nenhuma festa vale a última semente.",
+        "equilibrio": "A floresta não é depósito; é vizinha."
+      },
+      "taboos": {
+        "temor": "Derrubar árvores jovens em tempo de praga atrai mau presságio.",
+        "sobrevivencia": "Comer sementes de plantio antes do conselho é tabu grave.",
+        "equilibrio": "Colher sem replantar apaga o próprio caminho."
+      },
+      "sayings": [
+        "Raiz profunda lembra até a seca.",
+        "Quem parte o fruto também parte a responsabilidade.",
+        "O chão cansa quando só recebe passos.",
+        "Semente apressada vira fome amanhã.",
+        "A sombra de uma árvore também é colheita."
+      ],
+      "tone_sayings": {
+        "harmonia": [
+          "A folha nova é o jeito da ilha perdoar."
+        ],
+        "temor": [
+          "Floresta queimada deixa voz no vento."
+        ],
+        "sobrevivencia": [
+          "A última semente não vai à festa."
+        ]
+      }
+    },
+    "healing": {
+      "label": "cura, corpo e compaixão",
+      "glyph": "✚",
+      "symbols": [
+        "Nó das Feridas Fechadas",
+        "Luz do Pulso",
+        "Tigela dos Curandeiros"
+      ],
+      "rituals": [
+        "Rito do Pulso Retornado",
+        "Vigília dos Febris",
+        "Círculo das Mãos Quentes"
+      ],
+      "holidays": [
+        "Dia dos Que Voltaram",
+        "Noite dos Curandeiros"
+      ],
+      "default_doctrine": "Salvar uma vida cria responsabilidade sobre todas as outras.",
+      "doctrines": {
+        "gratidao": "Quem foi curado deve cuidar de quem ainda treme.",
+        "temor": "A cura que vem do alto pode criar joelhos fracos.",
+        "duvida": "Um corpo melhora por mão, erva, sorte e talvez mistério.",
+        "harmonia": "Cura verdadeira ensina cuidado, não dependência.",
+        "sobrevivencia": "Em febre, ninguém fica sozinho.",
+        "equilibrio": "Milagre cura o corpo; rotina cura a aldeia."
+      },
+      "teachings": {
+        "gratidao": "Visite os fracos antes de celebrar.",
+        "temor": "Não espere luz para lavar feridas.",
+        "duvida": "Aprenda a erva antes de chamar o impossível.",
+        "harmonia": "Toda cura deve virar conhecimento comum.",
+        "sobrevivencia": "Separe os doentes sem abandonar seus nomes.",
+        "equilibrio": "A compaixão precisa de método."
+      },
+      "taboos": {
+        "temor": "Fingir doença para receber milagre é roubar fôlego dos outros.",
+        "sobrevivencia": "Esconder febre da aldeia coloca todos em risco.",
+        "equilibrio": "Recusar cuidado comum esperando apenas o divino é fraqueza ensinada."
+      },
+      "sayings": [
+        "Mão humana também é milagre lento.",
+        "Ferida esquecida vira história amarga.",
+        "Quem respira hoje deve lembrar quem não pôde.",
+        "Mão que cura também deve aprender a esperar.",
+        "Nem toda cicatriz pede milagre."
+      ],
+      "tone_sayings": {
+        "gratidao": [
+          "Quem voltou da febre reparte o primeiro pão."
+        ],
+        "duvida": [
+          "Cura sem cuidado vira dependência."
+        ]
+      }
+    },
+    "earth": {
+      "label": "terra moldada e caminhos",
+      "glyph": "▰",
+      "symbols": [
+        "Degrau do Vale",
+        "Pedra Inclinada",
+        "Linha da Colina"
+      ],
+      "rituals": [
+        "Rito do Caminho Aberto",
+        "Medida das Colinas",
+        "Canto da Terra Baixa"
+      ],
+      "holidays": [
+        "Dia em que a Montanha Cedeu",
+        "Festa do Caminho Seco"
+      ],
+      "default_doctrine": "Toda forma criada muda o destino da água, das casas e dos passos.",
+      "doctrines": {
+        "gratidao": "Caminhos suaves são presentes de paciência.",
+        "temor": "A terra mexida demais esquece onde repousar.",
+        "duvida": "Talvez mãos invisíveis sejam apenas solo cedendo.",
+        "harmonia": "Mover terra exige ouvir água, raiz e casa.",
+        "sobrevivencia": "Terra alta salva quando o vale vira rio.",
+        "equilibrio": "Toda colina pede um vale em resposta."
+      },
+      "teachings": {
+        "gratidao": "Caminho aberto deve servir aos pequenos primeiro.",
+        "temor": "Não corte a ilha até ela sangrar água.",
+        "duvida": "Meça antes de venerar.",
+        "harmonia": "Onde a água desce, a aldeia aprende.",
+        "sobrevivencia": "Suba antes de construir.",
+        "equilibrio": "Suavizar é mais sábio que rasgar."
+      },
+      "taboos": {
+        "temor": "Abrir vales sob casas é chamar desastre.",
+        "equilibrio": "Moldar a terra só por beleza é esquecer o povo.",
+        "sobrevivencia": "Dormir em terreno baixo durante enchente é proibido."
+      },
+      "sayings": [
+        "A colina lembra o toque.",
+        "Caminho torto ainda pode salvar.",
+        "Terra mudada cobra atenção.",
+        "Terra erguida sem escuta desce de volta.",
+        "Caminho aberto também abre consequência."
+      ],
+      "tone_sayings": {
+        "temor": [
+          "A encosta lembra quem a cortou."
+        ],
+        "equilibrio": [
+          "Mova pouco, observe muito."
+        ]
+      }
+    },
+    "shelter": {
+      "label": "abrigo e fundação",
+      "glyph": "⌂",
+      "symbols": [
+        "Nó de Palha",
+        "Pedra de Porta",
+        "Três Vigas"
+      ],
+      "rituals": [
+        "Rito da Primeira Viga",
+        "Círculo do Telhado",
+        "Vigília das Portas"
+      ],
+      "holidays": [
+        "Dia das Primeiras Casas",
+        "Noite dos Telhados Acesos"
+      ],
+      "default_doctrine": "Uma casa erguida em paz é também uma oração.",
+      "doctrines": {
+        "gratidao": "Toda parede deve lembrar quem trouxe segurança.",
+        "temor": "Portas fechadas seguram a noite, mas não calam o céu.",
+        "duvida": "Casa é feita por mãos; o mistério apenas observa.",
+        "harmonia": "Abrigo bom protege pessoas sem ferir a terra.",
+        "sobrevivencia": "Primeiro o teto; depois o canto.",
+        "equilibrio": "A aldeia permanece quando cada abrigo respeita a terra."
+      },
+      "teachings": {
+        "gratidao": "Receba o viajante quando houver pão.",
+        "temor": "Uma aldeia sem abrigo teme até o vento.",
+        "duvida": "Agradeça aos construtores antes de agradecer ao céu.",
+        "harmonia": "Construa onde a terra já aceita passos.",
+        "sobrevivencia": "Ninguém dorme fora se uma casa ainda tem espaço.",
+        "equilibrio": "Erga pouco, repare sempre, lembre de todos."
+      },
+      "taboos": {
+        "equilibrio": "Construir sobre terra encharcada é desprezar aviso antigo.",
+        "sobrevivencia": "Guardar madeira enquanto alguém dorme sem teto é vergonha.",
+        "temor": "Abandonar uma casa ferida atrai silêncio ruim."
+      },
+      "sayings": [
+        "Casa que esquece o chão vira ruína.",
+        "Toda viga escuta o vento.",
+        "Porta aberta em dia calmo vira ajuda em dia escuro.",
+        "Telhado bom não humilha a árvore.",
+        "Casa demais em terra fraca vira aviso."
+      ],
+      "tone_sayings": {
+        "harmonia": [
+          "Cada porta deve olhar para alguém."
+        ],
+        "sobrevivencia": [
+          "Abrigo primeiro, orgulho depois."
+        ]
+      }
+    },
+    "ritual": {
+      "label": "símbolos, ritos e memória",
+      "glyph": "◌",
+      "symbols": [
+        "Círculo do Sopro",
+        "Pedra dos Nomes",
+        "Luz sem Boca"
+      ],
+      "rituals": [
+        "Rito dos Nomes Guardados",
+        "Canto da Ausência",
+        "Noite das Pedras Acesas"
+      ],
+      "holidays": [
+        "Dia da Primeira História",
+        "Feriado do Nome Novo"
+      ],
+      "default_doctrine": "Aquilo que é repetido diante de todos se torna verdade social.",
+      "doctrines": {
+        "gratidao": "Lembrar juntos transforma medo em promessa.",
+        "temor": "Rito sem cuidado vira corrente.",
+        "duvida": "Toda história precisa de testemunha e pergunta.",
+        "harmonia": "Símbolo bom une sem calar.",
+        "sobrevivencia": "Em crise, uma história comum mantém o povo de pé.",
+        "equilibrio": "Nenhum rito deve ser maior que a aldeia."
+      },
+      "teachings": {
+        "gratidao": "Conte nomes de vivos e ausentes antes da festa.",
+        "temor": "Não entregue sua vontade inteira ao círculo.",
+        "duvida": "Perguntar também é forma de lembrar.",
+        "harmonia": "Símbolos existem para orientar, não dominar.",
+        "sobrevivencia": "Repita o rito para não esquecer o caminho.",
+        "equilibrio": "Cante baixo o bastante para ouvir discordância."
+      },
+      "taboos": {
+        "temor": "Forçar presença em ritual gera divisão.",
+        "duvida": "Inventar memória falsa mancha o santuário.",
+        "equilibrio": "Transformar rito em ordem absoluta quebra o círculo."
+      },
+      "sayings": [
+        "O nome repetido não morre depressa.",
+        "Pedra sem história é só peso.",
+        "Rito bom deixa espaço para silêncio.",
+        "Ritual repetido sem escuta vira ruído.",
+        "O círculo existe para lembrar os ausentes."
+      ],
+      "tone_sayings": {
+        "gratidao": [
+          "A bênção guardada apodrece; a partilhada cresce."
+        ],
+        "duvida": [
+          "Um rito não prova; ele pergunta junto."
+        ]
+      }
+    },
+    "silence": {
+      "label": "ausência, dúvida e observação",
+      "glyph": "·",
+      "symbols": [
+        "Olho Fechado",
+        "Vento sem Rastro",
+        "Marca Vazia"
+      ],
+      "rituals": [
+        "Rito do Silêncio Longo",
+        "Vigília sem Pedido",
+        "Círculo dos Olhos Baixos"
+      ],
+      "holidays": [
+        "Dia em que Nada Respondeu",
+        "Noite da Pergunta"
+      ],
+      "default_doctrine": "A ausência também ensina, mas cada pessoa decide o que aprendeu.",
+      "doctrines": {
+        "gratidao": "Mesmo o silêncio pode guardar confiança.",
+        "temor": "Quando nada responde, o medo cria vozes.",
+        "duvida": "Talvez o mundo não tenha dono.",
+        "harmonia": "Observar sem exigir também é relação.",
+        "sobrevivencia": "Se o céu cala, as mãos precisam agir.",
+        "equilibrio": "Nem todo vazio é abandono."
+      },
+      "teachings": {
+        "gratidao": "Agradeça quando houver resposta; trabalhe quando não houver.",
+        "temor": "Não deixe o medo falar pelo silêncio.",
+        "duvida": "Prove com cuidado antes de adorar.",
+        "harmonia": "A pausa ensina ritmo.",
+        "sobrevivencia": "A aldeia não pode esperar para sempre.",
+        "equilibrio": "Silêncio não impede responsabilidade."
+      },
+      "taboos": {
+        "temor": "Punir alguém por duvidar do invisível divide a aldeia.",
+        "duvida": "Zombar dos devotos em dia de perda é crueldade.",
+        "equilibrio": "Confundir silêncio com permissão para descuidar do mundo é erro."
+      },
+      "sayings": [
+        "Quando o Sopro cala, a aldeia se escuta.",
+        "Dúvida também guarda memória.",
+        "Nem todo vento traz resposta.",
+        "Silêncio também pode ser resposta.",
+        "Quem não vê sinal ainda vê consequência."
+      ],
+      "tone_sayings": {
+        "duvida": [
+          "Duvidar não apaga a aldeia; obriga a aldeia a cuidar."
+        ],
+        "equilibrio": [
+          "Pouca voz, muita observação."
+        ]
+      }
+    }
+  }
+}

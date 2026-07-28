@@ -1,0 +1,182 @@
+[
+ {
+  "animal": "chicken",
+  "acao": "walk",
+  "quadro": 32,
+  "linhas": [
+   "norte",
+   "leste",
+   "sul",
+   "oeste"
+  ],
+  "quadros_por_direcao": 4,
+  "bicho_px": [
+   31,
+   29
+  ],
+  "largura_em_tiles": 0.48,
+  "tem_sombra": true
+ },
+ {
+  "animal": "chicken",
+  "acao": "eat",
+  "quadro": 32,
+  "linhas": [
+   "norte",
+   "leste",
+   "sul",
+   "oeste"
+  ],
+  "quadros_por_direcao": 4,
+  "bicho_px": [
+   32,
+   28
+  ],
+  "largura_em_tiles": 0.5,
+  "tem_sombra": true
+ },
+ {
+  "animal": "cow",
+  "acao": "walk",
+  "quadro": 128,
+  "linhas": [
+   "norte",
+   "leste",
+   "sul",
+   "oeste"
+  ],
+  "quadros_por_direcao": 4,
+  "bicho_px": [
+   71,
+   71
+  ],
+  "largura_em_tiles": 1.11,
+  "tem_sombra": true
+ },
+ {
+  "animal": "cow",
+  "acao": "eat",
+  "quadro": 128,
+  "linhas": [
+   "norte",
+   "leste",
+   "sul",
+   "oeste"
+  ],
+  "quadros_por_direcao": 4,
+  "bicho_px": [
+   71,
+   70
+  ],
+  "largura_em_tiles": 1.11,
+  "tem_sombra": true
+ },
+ {
+  "animal": "llama",
+  "acao": "walk",
+  "quadro": 128,
+  "linhas": [
+   "norte",
+   "leste",
+   "sul",
+   "oeste"
+  ],
+  "quadros_por_direcao": 4,
+  "bicho_px": [
+   49,
+   69
+  ],
+  "largura_em_tiles": 0.77,
+  "tem_sombra": true
+ },
+ {
+  "animal": "llama",
+  "acao": "eat",
+  "quadro": 128,
+  "linhas": [
+   "norte",
+   "leste",
+   "sul",
+   "oeste"
+  ],
+  "quadros_por_direcao": 4,
+  "bicho_px": [
+   65,
+   67
+  ],
+  "largura_em_tiles": 1.02,
+  "tem_sombra": true
+ },
+ {
+  "animal": "pig",
+  "acao": "walk",
+  "quadro": 128,
+  "linhas": [
+   "norte",
+   "leste",
+   "sul",
+   "oeste"
+  ],
+  "quadros_por_direcao": 4,
+  "bicho_px": [
+   55,
+   47
+  ],
+  "largura_em_tiles": 0.86,
+  "tem_sombra": false
+ },
+ {
+  "animal": "pig",
+  "acao": "eat",
+  "quadro": 128,
+  "linhas": [
+   "norte",
+   "leste",
+   "sul",
+   "oeste"
+  ],
+  "quadros_por_direcao": 4,
+  "bicho_px": [
+   57,
+   47
+  ],
+  "largura_em_tiles": 0.89,
+  "tem_sombra": false
+ },
+ {
+  "animal": "sheep",
+  "acao": "walk",
+  "quadro": 128,
+  "linhas": [
+   "norte",
+   "leste",
+   "sul",
+   "oeste"
+  ],
+  "quadros_por_direcao": 4,
+  "bicho_px": [
+   49,
+   49
+  ],
+  "largura_em_tiles": 0.77,
+  "tem_sombra": false
+ },
+ {
+  "animal": "sheep",
+  "acao": "eat",
+  "quadro": 128,
+  "linhas": [
+   "norte",
+   "leste",
+   "sul",
+   "oeste"
+  ],
+  "quadros_por_direcao": 4,
+  "bicho_px": [
+   53,
+   47
+  ],
+  "largura_em_tiles": 0.83,
+  "tem_sombra": false
+ }
+]

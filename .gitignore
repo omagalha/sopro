@@ -1,0 +1,35 @@
+# Godot 4 generated files
+.godot/
+
+# Godot export output and generated packages
+exports/
+builds/
+*.pck
+*.zip
+*.apk
+*.aab
+
+# Editor and IDE settings
+.vscode/
+.idea/
+*.code-workspace
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+*.backup
+*~
+
+# Runtime logs and crash reports
+*.log
+crash_*.txt
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local save files, if the project is ever configured to write beside the source
+*.save
+*.save.json

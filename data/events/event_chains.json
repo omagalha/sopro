@@ -1,0 +1,1702 @@
+{
+  "settings": {
+    "initial_delay": 8.0,
+    "evaluation_interval_min": 7.0,
+    "evaluation_interval_max": 13.0,
+    "event_tick_interval": 2.5,
+    "max_active_events": 2,
+    "max_pending_attempts": 3,
+    "pending_retry_min": 4.0,
+    "pending_retry_max": 8.0
+  },
+  "events": {
+    "dry_wind": {
+      "title": "Vento Sem Orvalho",
+      "description": "Um vento quente atravessa a ilha. A planície começa a pedir água.",
+      "memory_text": "O primeiro vento seco fez a aldeia olhar para o céu sem resposta.",
+      "chain": "drought",
+      "family": "drought",
+      "marker": "drought",
+      "location": "driest",
+      "severity": 1,
+      "duration": 16.0,
+      "cooldown": 48.0,
+      "weight": 1.15,
+      "random_entry": true,
+      "triggers": {
+        "min_day": 1,
+        "max_flooded_ratio": 0.16
+      },
+      "effects": [
+        {
+          "type": "weather",
+          "id": "drought",
+          "duration": 18,
+          "radius": 5,
+          "intensity": 0.18
+        },
+        {
+          "type": "water_global",
+          "amount": -0.1
+        },
+        {
+          "type": "trust",
+          "trust": -0.4,
+          "fear": 1.8,
+          "doubt": 0.8
+        },
+        {
+          "type": "remember_all",
+          "text": "Sentiu o vento quente e esperou por água.",
+          "chance": 0.35
+        }
+      ],
+      "responses": [
+        {
+          "actions": [
+            "rain"
+          ],
+          "radius": 8,
+          "resolve_text": "A chuva veio antes que a seca ganhasse nome. Alguns chamaram isso de cuidado.",
+          "effects": [
+            {
+              "type": "trust",
+              "trust": 3.0,
+              "fear": -0.6,
+              "doubt": -1.8
+            },
+            {
+              "type": "essence",
+              "amount": 4.0
+            },
+            {
+              "type": "population_faith",
+              "amount": 0.035,
+              "chance": 0.55,
+              "radius": -1,
+              "reason": "Viu a chuva responder ao medo da aldeia."
+            }
+          ],
+          "chains": [
+            {
+              "id": "water_rite",
+              "probability": 0.65,
+              "delay_min": 6,
+              "delay_max": 13,
+              "conditions": {
+                "required_building": "shrine"
+              }
+            }
+          ]
+        }
+      ],
+      "timeout_text": "A terra rachou um pouco. Ninguém morreu, mas a aldeia aprendeu que o céu pode se calar.",
+      "timeout_effects": [
+        {
+          "type": "water_area",
+          "amount": -0.24,
+          "radius": 6
+        },
+        {
+          "type": "vegetation_area",
+          "amount": -0.1,
+          "fertility": -0.03,
+          "radius": 5
+        },
+        {
+          "type": "resource_delta",
+          "values": {
+            "food": -3
+          }
+        },
+        {
+          "type": "trust",
+          "trust": -0.8,
+          "fear": 1.0,
+          "doubt": 1.6
+        }
+      ],
+      "timeout_chains": [
+        {
+          "id": "cracked_soil",
+          "probability": 0.75,
+          "delay_min": 5,
+          "delay_max": 11
+        },
+        {
+          "id": "prayer_for_rain",
+          "probability": 0.45,
+          "delay_min": 9,
+          "delay_max": 17,
+          "conditions": {
+            "required_building": "shrine"
+          }
+        }
+      ]
+    },
+    "cracked_soil": {
+      "title": "Chão Partido",
+      "description": "Fendas finas surgem perto das plantações. A aldeia trabalha mais devagar.",
+      "memory_text": "O chão partido virou assunto ao redor do depósito.",
+      "chain": "drought",
+      "family": "drought",
+      "marker": "drought",
+      "location": "farm",
+      "severity": 2,
+      "duration": 18.0,
+      "cooldown": 52.0,
+      "weight": 0.75,
+      "chain_only": true,
+      "triggers": {
+        "max_flooded_ratio": 0.12
+      },
+      "effects": [
+        {
+          "type": "water_area",
+          "amount": -0.34,
+          "radius": 5
+        },
+        {
+          "type": "vegetation_area",
+          "amount": -0.12,
+          "fertility": -0.06,
+          "radius": 5
+        },
+        {
+          "type": "resource_delta",
+          "values": {
+            "food": -5
+          }
+        },
+        {
+          "type": "population_health",
+          "amount": -3,
+          "chance": 0.25,
+          "radius": 7,
+          "reason": "Respirou poeira do chão partido."
+        },
+        {
+          "type": "trust",
+          "trust": -1.0,
+          "fear": 2.2,
+          "doubt": 1.0
+        }
+      ],
+      "responses": [
+        {
+          "actions": [
+            "rain",
+            "growth"
+          ],
+          "radius": 8,
+          "resolve_text": "A terra ferida recebeu cuidado. As fendas não sumiram, mas pararam de crescer.",
+          "effects": [
+            {
+              "type": "water_area",
+              "amount": 0.22,
+              "radius": 5
+            },
+            {
+              "type": "vegetation_area",
+              "amount": 0.14,
+              "fertility": 0.05,
+              "radius": 5
+            },
+            {
+              "type": "trust",
+              "trust": 2.2,
+              "fear": -0.7,
+              "doubt": -1.0
+            }
+          ],
+          "chains": [
+            {
+              "id": "scar_of_the_fields",
+              "probability": 0.7,
+              "delay_min": 8,
+              "delay_max": 14
+            }
+          ]
+        }
+      ],
+      "timeout_text": "As fendas permaneceram. A colheita perdeu força, e a aldeia começou a falar em sacrifícios.",
+      "timeout_effects": [
+        {
+          "type": "resource_delta",
+          "values": {
+            "food": -6
+          }
+        },
+        {
+          "type": "population_faith",
+          "amount": -0.025,
+          "chance": 0.35,
+          "radius": -1,
+          "reason": "Viu a plantação sofrer sem resposta."
+        }
+      ],
+      "timeout_chains": [
+        {
+          "id": "hungry_murmurs",
+          "probability": 0.8,
+          "delay_min": 6,
+          "delay_max": 12
+        },
+        {
+          "id": "prayer_for_rain",
+          "probability": 0.5,
+          "delay_min": 8,
+          "delay_max": 14,
+          "conditions": {
+            "required_building": "shrine"
+          }
+        }
+      ]
+    },
+    "hungry_murmurs": {
+      "title": "Murmúrios de Fome",
+      "description": "Algumas famílias começam a esconder alimento. A confiança coletiva fica frágil.",
+      "memory_text": "A fome ensinou o povo a contar cada cesto antes de dormir.",
+      "chain": "drought",
+      "family": "social_pressure",
+      "marker": "spirit",
+      "location": "storage",
+      "severity": 2,
+      "duration": 20.0,
+      "cooldown": 55.0,
+      "weight": 0.85,
+      "chain_only": true,
+      "triggers": {
+        "max_food": 28
+      },
+      "effects": [
+        {
+          "type": "resource_delta",
+          "values": {
+            "food": -3
+          }
+        },
+        {
+          "type": "trust",
+          "trust": -2.0,
+          "fear": 1.0,
+          "doubt": 2.8
+        },
+        {
+          "type": "remember_all",
+          "text": "Ouviu boatos sobre cestos escondidos.",
+          "chance": 0.45
+        }
+      ],
+      "responses": [
+        {
+          "actions": [
+            "growth",
+            "rain"
+          ],
+          "radius": 10,
+          "resolve_text": "O milagre não apagou a fome, mas deu à aldeia algo para dividir.",
+          "effects": [
+            {
+              "type": "spawn_resource",
+              "resource": "food",
+              "count": 4,
+              "radius": 7,
+              "amount_min": 2,
+              "amount_max": 4
+            },
+            {
+              "type": "resource_delta",
+              "values": {
+                "food": 5
+              }
+            },
+            {
+              "type": "trust",
+              "trust": 3.2,
+              "fear": -0.6,
+              "doubt": -1.0
+            }
+          ],
+          "chains": [
+            {
+              "id": "shared_granary_oath",
+              "probability": 0.75,
+              "delay_min": 7,
+              "delay_max": 13
+            }
+          ]
+        }
+      ],
+      "timeout_text": "Os murmúrios não viraram revolta, mas a aldeia aprendeu a desconfiar da própria mesa.",
+      "timeout_effects": [
+        {
+          "type": "population_faith",
+          "amount": -0.035,
+          "chance": 0.45,
+          "radius": -1,
+          "reason": "A fome fez a fé parecer distante."
+        },
+        {
+          "type": "trust",
+          "trust": -1.5,
+          "fear": 1.0,
+          "doubt": 2.4
+        }
+      ],
+      "timeout_chains": [
+        {
+          "id": "migration_shadow",
+          "probability": 0.42,
+          "delay_min": 10,
+          "delay_max": 18
+        }
+      ]
+    },
+    "prayer_for_rain": {
+      "title": "Pedido Coletivo por Chuva",
+      "description": "O povo se reúne no santuário. Eles não mandam: pedem, esperam e interpretam.",
+      "memory_text": "Pela primeira vez, a aldeia pediu chuva em uma só voz.",
+      "chain": "faith",
+      "family": "faith",
+      "marker": "prayer",
+      "location": "shrine",
+      "severity": 2,
+      "duration": 24.0,
+      "cooldown": 62.0,
+      "weight": 0.55,
+      "random_entry": true,
+      "triggers": {
+        "required_building": "shrine",
+        "min_fear": 8.0
+      },
+      "effects": [
+        {
+          "type": "trust",
+          "trust": 0.8,
+          "fear": 0.8,
+          "doubt": -0.4
+        },
+        {
+          "type": "remember_all",
+          "text": "Repetiu o pedido por chuva junto ao santuário.",
+          "chance": 0.55
+        }
+      ],
+      "responses": [
+        {
+          "actions": [
+            "rain"
+          ],
+          "radius": 9,
+          "resolve_text": "A chuva respondeu ao rito. Nasce uma tradição: cantar antes das nuvens.",
+          "effects": [
+            {
+              "type": "essence",
+              "amount": 8.0
+            },
+            {
+              "type": "trust",
+              "trust": 5.0,
+              "fear": -0.5,
+              "doubt": -3.0
+            },
+            {
+              "type": "population_faith",
+              "amount": 0.06,
+              "chance": 0.7,
+              "radius": -1,
+              "reason": "Presenciou a chuva após o pedido coletivo."
+            },
+            {
+              "type": "memory",
+              "action": "ritual",
+              "text": "O rito da chuva entrou nas histórias da aldeia.",
+              "source": "village"
+            }
+          ],
+          "chains": [
+            {
+              "id": "water_rite",
+              "probability": 1.0,
+              "delay_min": 6,
+              "delay_max": 12
+            }
+          ]
+        }
+      ],
+      "timeout_text": "Nenhuma chuva veio. Alguns chamaram de prova; outros chamaram de vazio.",
+      "timeout_effects": [
+        {
+          "type": "trust",
+          "trust": -1.2,
+          "fear": 0.5,
+          "doubt": 4.0
+        },
+        {
+          "type": "population_faith",
+          "amount": -0.045,
+          "chance": 0.5,
+          "radius": -1,
+          "reason": "Esperou no santuário e ouviu apenas vento."
+        }
+      ],
+      "timeout_chains": [
+        {
+          "id": "skeptic_circle",
+          "probability": 0.6,
+          "delay_min": 8,
+          "delay_max": 16
+        }
+      ]
+    },
+    "water_rite": {
+      "title": "Rito das Águas Baixas",
+      "description": "O povo marca pedras perto do poço e promete lembrar que água demais também assusta.",
+      "memory_text": "O rito das águas ensinou que receber chuva exige cuidar dos caminhos da água.",
+      "chain": "faith",
+      "family": "culture",
+      "marker": "prayer",
+      "location": "well",
+      "severity": 1,
+      "duration": 12.0,
+      "cooldown": 80.0,
+      "chain_only": true,
+      "effects": [
+        {
+          "type": "essence",
+          "amount": 5
+        },
+        {
+          "type": "trust",
+          "trust": 1.8,
+          "fear": -0.3,
+          "doubt": -1.0
+        },
+        {
+          "type": "memory",
+          "action": "ritual",
+          "text": "Crianças aprenderam um canto curto para agradecer a água.",
+          "source": "village"
+        }
+      ],
+      "timeout_text": "O rito terminou sem conflito. A cultura ganhou mais uma pequena forma."
+    },
+    "scar_of_the_fields": {
+      "title": "Cicatriz das Plantações",
+      "description": "Mesmo recuperada, a terra guarda uma marca seca. Agricultores trabalharão com mais cuidado.",
+      "memory_text": "A terra curada permaneceu marcada e virou aviso para novas gerações.",
+      "chain": "memory",
+      "family": "memory",
+      "marker": "ruin",
+      "location": "farm",
+      "severity": 1,
+      "duration": 10.0,
+      "cooldown": 90.0,
+      "chain_only": true,
+      "effects": [
+        {
+          "type": "vegetation_area",
+          "amount": 0.05,
+          "fertility": 0.04,
+          "radius": 4
+        },
+        {
+          "type": "trust",
+          "trust": 0.8,
+          "fear": -0.2,
+          "doubt": -0.2
+        },
+        {
+          "type": "memory",
+          "action": "farm",
+          "text": "A cicatriz das plantações virou conselho: água sem cuidado também é risco.",
+          "source": "village"
+        }
+      ],
+      "timeout_text": "A cicatriz permaneceu como memória, não como ferida."
+    },
+    "shared_granary_oath": {
+      "title": "Juramento do Depósito Comum",
+      "description": "Depois da fome, a aldeia cria uma regra simples: alimento guardado é promessa pública.",
+      "memory_text": "O depósito comum virou símbolo de sobrevivência compartilhada.",
+      "chain": "faith",
+      "family": "culture",
+      "marker": "spirit",
+      "location": "storage",
+      "severity": 1,
+      "duration": 14.0,
+      "cooldown": 95.0,
+      "chain_only": true,
+      "effects": [
+        {
+          "type": "trust",
+          "trust": 3.0,
+          "fear": -0.4,
+          "doubt": -1.4
+        },
+        {
+          "type": "population_faith",
+          "amount": 0.025,
+          "chance": 0.45,
+          "radius": -1,
+          "reason": "Participou do juramento do depósito comum."
+        },
+        {
+          "type": "memory",
+          "action": "ritual",
+          "text": "O Juramento do Depósito Comum nasceu de uma crise de fome.",
+          "source": "village"
+        }
+      ],
+      "timeout_text": "O juramento se espalhou como costume."
+    },
+    "migration_shadow": {
+      "title": "Sombra de Migração",
+      "description": "Uma família de fora observa a aldeia. Se houver abrigo e comida, talvez fique.",
+      "memory_text": "Pessoas de longe rondaram a aldeia, atraídas por seus sinais e seus medos.",
+      "chain": "social",
+      "family": "migration",
+      "marker": "spirit",
+      "location": "village",
+      "severity": 1,
+      "duration": 18.0,
+      "cooldown": 74.0,
+      "chain_only": true,
+      "triggers": {
+        "min_food": 8
+      },
+      "effects": [
+        {
+          "type": "trust",
+          "trust": 0.4,
+          "fear": 0.8,
+          "doubt": 0.3
+        }
+      ],
+      "responses": [
+        {
+          "actions": [
+            "growth",
+            "heal"
+          ],
+          "radius": 10,
+          "resolve_text": "O sinal pareceu acolhedor. Um recém-chegado decidiu ficar.",
+          "effects": [
+            {
+              "type": "spawn_migrants",
+              "count": 1,
+              "reason": "acreditaram que a aldeia ainda podia acolher gente"
+            },
+            {
+              "type": "trust",
+              "trust": 1.8,
+              "fear": -0.4,
+              "doubt": -0.5
+            }
+          ]
+        }
+      ],
+      "timeout_text": "Os viajantes seguiram adiante. A aldeia ficou menor do que poderia ser.",
+      "timeout_effects": [
+        {
+          "type": "trust",
+          "trust": -0.4,
+          "fear": 0.2,
+          "doubt": 0.7
+        }
+      ]
+    },
+    "water_rising": {
+      "title": "Água Subindo",
+      "description": "Água parada cerca caminhos baixos. A aldeia teme que o terreno perca firmeza.",
+      "memory_text": "A primeira água alta ensinou a aldeia a respeitar vales e margens.",
+      "chain": "flood",
+      "family": "flood",
+      "marker": "flood",
+      "location": "wettest",
+      "severity": 1,
+      "duration": 18.0,
+      "cooldown": 48.0,
+      "weight": 1.0,
+      "random_entry": true,
+      "triggers": {
+        "min_flooded_ratio": 0.01
+      },
+      "effects": [
+        {
+          "type": "trust",
+          "trust": -0.6,
+          "fear": 2.0,
+          "doubt": 0.4
+        },
+        {
+          "type": "remember_all",
+          "text": "Viu água parada cercar caminhos baixos.",
+          "chance": 0.35
+        }
+      ],
+      "responses": [
+        {
+          "actions": [
+            "lower",
+            "smooth",
+            "growth"
+          ],
+          "radius": 7,
+          "resolve_text": "O caminho da água foi aberto. A aldeia viu que terreno também pode salvar.",
+          "effects": [
+            {
+              "type": "water_area",
+              "amount": -0.28,
+              "radius": 6
+            },
+            {
+              "type": "trust",
+              "trust": 2.6,
+              "fear": -1.2,
+              "doubt": -0.7
+            },
+            {
+              "type": "memory",
+              "action": "terrain",
+              "text": "O Sopro guiou a água para longe dos caminhos.",
+              "source": "divine"
+            }
+          ],
+          "chains": [
+            {
+              "id": "stone_causeway_story",
+              "probability": 0.65,
+              "delay_min": 8,
+              "delay_max": 15
+            }
+          ]
+        }
+      ],
+      "timeout_text": "A água parada trouxe mosquitos e mau cheiro. O povo teme febre.",
+      "timeout_effects": [
+        {
+          "type": "population_health",
+          "amount": -2,
+          "chance": 0.4,
+          "radius": 7,
+          "reason": "A água parada trouxe cansaço e febre leve."
+        },
+        {
+          "type": "trust",
+          "trust": -0.8,
+          "fear": 1.6,
+          "doubt": 1.0
+        }
+      ],
+      "timeout_chains": [
+        {
+          "id": "flood_fever",
+          "probability": 0.72,
+          "delay_min": 6,
+          "delay_max": 14
+        }
+      ]
+    },
+    "flood_fever": {
+      "title": "Febre da Água Parada",
+      "description": "Alguns habitantes adoecem após dias de água acumulada.",
+      "memory_text": "A febre da água parada fez a aldeia temer as poças silenciosas.",
+      "chain": "sickness",
+      "family": "sickness",
+      "marker": "sickness",
+      "location": "wettest",
+      "severity": 2,
+      "duration": 22.0,
+      "cooldown": 70.0,
+      "chain_only": true,
+      "effects": [
+        {
+          "type": "population_health",
+          "amount": -5,
+          "chance": 0.45,
+          "radius": 8,
+          "reason": "Pegou febre perto da água parada."
+        },
+        {
+          "type": "trust",
+          "trust": -1.2,
+          "fear": 3.0,
+          "doubt": 0.7
+        }
+      ],
+      "responses": [
+        {
+          "actions": [
+            "heal",
+            "rain"
+          ],
+          "radius": 8,
+          "resolve_text": "Os doentes melhoraram. A aldeia ainda teme a água, mas lembra da cura.",
+          "effects": [
+            {
+              "type": "population_health",
+              "amount": 8,
+              "chance": 0.75,
+              "radius": 8,
+              "reason": "Sentiu alívio após a intervenção divina."
+            },
+            {
+              "type": "trust",
+              "trust": 3.4,
+              "fear": -1.0,
+              "doubt": -1.4
+            },
+            {
+              "type": "population_faith",
+              "amount": 0.04,
+              "chance": 0.55,
+              "radius": -1,
+              "reason": "Viu a febre recuar."
+            }
+          ],
+          "chains": [
+            {
+              "id": "healers_circle",
+              "probability": 0.7,
+              "delay_min": 8,
+              "delay_max": 16
+            }
+          ]
+        }
+      ],
+      "timeout_text": "A febre passou devagar. Nem todos se recuperaram, e o medo ficou.",
+      "timeout_effects": [
+        {
+          "type": "population_health",
+          "amount": -4,
+          "chance": 0.35,
+          "radius": -1,
+          "reason": "Carregou sequelas da febre."
+        },
+        {
+          "type": "trust",
+          "trust": -1.0,
+          "fear": 2.2,
+          "doubt": 1.6
+        }
+      ],
+      "timeout_chains": [
+        {
+          "id": "mourning_day",
+          "probability": 0.55,
+          "delay_min": 8,
+          "delay_max": 18
+        }
+      ]
+    },
+    "stone_causeway_story": {
+      "title": "História do Caminho Seco",
+      "description": "Construtores passam a contar onde a água deve caminhar antes de escolher novas obras.",
+      "memory_text": "O caminho seco virou uma lição de construção.",
+      "chain": "memory",
+      "family": "culture",
+      "marker": "ruin",
+      "location": "village",
+      "severity": 1,
+      "duration": 12.0,
+      "cooldown": 80.0,
+      "chain_only": true,
+      "effects": [
+        {
+          "type": "resource_delta",
+          "values": {
+            "stone": 2
+          }
+        },
+        {
+          "type": "trust",
+          "trust": 1.4,
+          "fear": -0.4,
+          "doubt": -0.5
+        },
+        {
+          "type": "memory",
+          "action": "build",
+          "text": "A aldeia passou a escolher obras lembrando o caminho da água.",
+          "source": "village"
+        }
+      ],
+      "timeout_text": "A história se tornou conselho entre construtores."
+    },
+    "forest_spark": {
+      "title": "Faísca na Floresta",
+      "description": "Galhos secos queimam em silêncio. O fogo ainda é pequeno.",
+      "memory_text": "Uma faísca ensinou que floresta também pode virar ameaça.",
+      "chain": "fire",
+      "family": "fire",
+      "marker": "fire",
+      "location": "forest",
+      "severity": 2,
+      "duration": 18.0,
+      "cooldown": 60.0,
+      "weight": 0.75,
+      "random_entry": true,
+      "triggers": {
+        "min_day": 1,
+        "max_flooded_ratio": 0.18
+      },
+      "effects": [
+        {
+          "type": "vegetation_area",
+          "amount": -0.22,
+          "fertility": -0.02,
+          "radius": 4
+        },
+        {
+          "type": "resource_delta",
+          "values": {
+            "wood": -2
+          }
+        },
+        {
+          "type": "trust",
+          "trust": -0.5,
+          "fear": 2.5,
+          "doubt": 0.5
+        }
+      ],
+      "responses": [
+        {
+          "actions": [
+            "rain"
+          ],
+          "radius": 7,
+          "resolve_text": "A chuva apagou a faísca antes que a floresta gritasse.",
+          "effects": [
+            {
+              "type": "water_area",
+              "amount": 0.2,
+              "radius": 5
+            },
+            {
+              "type": "trust",
+              "trust": 2.8,
+              "fear": -1.2,
+              "doubt": -0.8
+            }
+          ],
+          "chains": [
+            {
+              "id": "ash_garden",
+              "probability": 0.65,
+              "delay_min": 8,
+              "delay_max": 16
+            }
+          ]
+        },
+        {
+          "actions": [
+            "growth"
+          ],
+          "radius": 7,
+          "resolve_text": "O verde úmido conteve o fogo. A floresta ficou marcada, mas viva.",
+          "effects": [
+            {
+              "type": "vegetation_area",
+              "amount": 0.12,
+              "fertility": 0.03,
+              "radius": 5
+            },
+            {
+              "type": "trust",
+              "trust": 1.8,
+              "fear": -0.8,
+              "doubt": -0.5
+            }
+          ]
+        }
+      ],
+      "timeout_text": "A faísca encontrou folhas secas. O incêndio se espalha.",
+      "timeout_effects": [
+        {
+          "type": "vegetation_area",
+          "amount": -0.3,
+          "fertility": -0.04,
+          "radius": 5
+        },
+        {
+          "type": "resource_delta",
+          "values": {
+            "wood": -4
+          }
+        },
+        {
+          "type": "trust",
+          "trust": -1.0,
+          "fear": 2.5,
+          "doubt": 0.8
+        }
+      ],
+      "timeout_chains": [
+        {
+          "id": "forest_fire",
+          "probability": 0.85,
+          "delay_min": 3,
+          "delay_max": 8
+        }
+      ]
+    },
+    "forest_fire": {
+      "title": "Incêndio Florestal",
+      "description": "A floresta queima. O povo precisa decidir entre salvar madeira, fugir ou rezar.",
+      "memory_text": "O incêndio florestal marcou o horizonte com cinza.",
+      "chain": "fire",
+      "family": "fire",
+      "marker": "fire",
+      "location": "forest",
+      "severity": 3,
+      "duration": 24.0,
+      "cooldown": 90.0,
+      "chain_only": true,
+      "effects": [
+        {
+          "type": "vegetation_area",
+          "amount": -0.48,
+          "fertility": -0.08,
+          "radius": 7
+        },
+        {
+          "type": "resource_delta",
+          "values": {
+            "wood": -8
+          }
+        },
+        {
+          "type": "population_health",
+          "amount": -6,
+          "chance": 0.25,
+          "radius": 8,
+          "reason": "Respirou fumaça do incêndio."
+        },
+        {
+          "type": "trust",
+          "trust": -1.4,
+          "fear": 5.0,
+          "doubt": 1.0
+        }
+      ],
+      "responses": [
+        {
+          "actions": [
+            "rain"
+          ],
+          "radius": 9,
+          "resolve_text": "A chuva venceu o fogo, mas a floresta agora cheira a cinza e milagre.",
+          "effects": [
+            {
+              "type": "water_area",
+              "amount": 0.28,
+              "radius": 7
+            },
+            {
+              "type": "trust",
+              "trust": 3.8,
+              "fear": -1.6,
+              "doubt": -1.2
+            },
+            {
+              "type": "memory",
+              "action": "rain",
+              "text": "A chuva foi lembrada como escudo contra fogo.",
+              "source": "divine"
+            }
+          ],
+          "chains": [
+            {
+              "id": "ash_garden",
+              "probability": 0.85,
+              "delay_min": 8,
+              "delay_max": 16
+            }
+          ]
+        }
+      ],
+      "timeout_text": "O fogo morreu quando não havia mais o que consumir. A aldeia sobreviveu, mas perdeu floresta.",
+      "timeout_effects": [
+        {
+          "type": "vegetation_area",
+          "amount": -0.3,
+          "fertility": 0.02,
+          "radius": 8
+        },
+        {
+          "type": "resource_delta",
+          "values": {
+            "wood": -6
+          }
+        },
+        {
+          "type": "trust",
+          "trust": -1.0,
+          "fear": 2.0,
+          "doubt": 1.5
+        }
+      ],
+      "timeout_chains": [
+        {
+          "id": "ash_garden",
+          "probability": 0.45,
+          "delay_min": 10,
+          "delay_max": 20
+        },
+        {
+          "id": "migration_shadow",
+          "probability": 0.35,
+          "delay_min": 12,
+          "delay_max": 24
+        }
+      ]
+    },
+    "ash_garden": {
+      "title": "Jardim de Cinzas",
+      "description": "Dias depois do fogo, a cinza alimenta pequenos brotos. A perda vira lição.",
+      "memory_text": "Do fogo nasceu um jardim baixo e resistente.",
+      "chain": "memory",
+      "family": "memory",
+      "marker": "ruin",
+      "location": "forest",
+      "severity": 1,
+      "duration": 12.0,
+      "cooldown": 100.0,
+      "chain_only": true,
+      "effects": [
+        {
+          "type": "vegetation_area",
+          "amount": 0.18,
+          "fertility": 0.08,
+          "radius": 6
+        },
+        {
+          "type": "spawn_resource",
+          "resource": "food",
+          "count": 3,
+          "radius": 6,
+          "amount_min": 2,
+          "amount_max": 4
+        },
+        {
+          "type": "trust",
+          "trust": 1.2,
+          "fear": -0.5,
+          "doubt": -0.2
+        },
+        {
+          "type": "memory",
+          "action": "growth",
+          "text": "A aldeia aprendeu que algumas perdas alimentam novas raízes.",
+          "source": "village"
+        }
+      ],
+      "timeout_text": "O jardim de cinzas ficou como lembrança viva."
+    },
+    "sickness_whisper": {
+      "title": "Sussurro de Febre",
+      "description": "Um cansaço estranho passa de casa em casa. Ainda é cedo para pânico.",
+      "memory_text": "O primeiro sussurro de febre fez curandeiros contarem rostos pálidos.",
+      "chain": "sickness",
+      "family": "sickness",
+      "marker": "sickness",
+      "location": "village",
+      "severity": 1,
+      "duration": 18.0,
+      "cooldown": 58.0,
+      "weight": 0.8,
+      "random_entry": true,
+      "triggers": {
+        "min_population": 15
+      },
+      "effects": [
+        {
+          "type": "population_health",
+          "amount": -3.5,
+          "chance": 0.35,
+          "radius": -1,
+          "reason": "Sentiu o início de uma febre estranha."
+        },
+        {
+          "type": "trust",
+          "trust": -0.7,
+          "fear": 2.0,
+          "doubt": 0.5
+        }
+      ],
+      "responses": [
+        {
+          "actions": [
+            "heal"
+          ],
+          "radius": 10,
+          "resolve_text": "A cura veio cedo. A febre perdeu força antes de virar história amarga.",
+          "effects": [
+            {
+              "type": "population_health",
+              "amount": 7,
+              "chance": 0.65,
+              "radius": -1,
+              "reason": "A febre recuou após uma cura oportuna."
+            },
+            {
+              "type": "trust",
+              "trust": 2.8,
+              "fear": -1.0,
+              "doubt": -1.4
+            },
+            {
+              "type": "population_faith",
+              "amount": 0.035,
+              "chance": 0.45,
+              "radius": -1,
+              "reason": "Viu o Sopro tocar os enfermos."
+            }
+          ],
+          "chains": [
+            {
+              "id": "healers_circle",
+              "probability": 0.65,
+              "delay_min": 8,
+              "delay_max": 14
+            }
+          ]
+        }
+      ],
+      "timeout_text": "A febre ganhou nomes e camas. Os curandeiros não dão conta de todos.",
+      "timeout_effects": [
+        {
+          "type": "population_health",
+          "amount": -4,
+          "chance": 0.5,
+          "radius": -1,
+          "reason": "A febre se espalhou pela aldeia."
+        },
+        {
+          "type": "trust",
+          "trust": -1.2,
+          "fear": 2.6,
+          "doubt": 1.2
+        }
+      ],
+      "timeout_chains": [
+        {
+          "id": "fever_camp",
+          "probability": 0.75,
+          "delay_min": 5,
+          "delay_max": 12
+        }
+      ]
+    },
+    "fever_camp": {
+      "title": "Acampamento dos Febris",
+      "description": "Os doentes se reúnem longe das casas. A aldeia chama isso de cuidado e medo.",
+      "memory_text": "O acampamento dos febris separou corpos para tentar salvar a aldeia.",
+      "chain": "sickness",
+      "family": "sickness",
+      "marker": "sickness",
+      "location": "village",
+      "severity": 3,
+      "duration": 26.0,
+      "cooldown": 90.0,
+      "chain_only": true,
+      "effects": [
+        {
+          "type": "population_health",
+          "amount": -5,
+          "chance": 0.45,
+          "radius": -1,
+          "reason": "A febre avançou no acampamento."
+        },
+        {
+          "type": "resource_delta",
+          "values": {
+            "food": -4
+          }
+        },
+        {
+          "type": "trust",
+          "trust": -1.6,
+          "fear": 4.0,
+          "doubt": 1.5
+        }
+      ],
+      "responses": [
+        {
+          "actions": [
+            "heal"
+          ],
+          "radius": 10,
+          "resolve_text": "A cura atravessou o acampamento. Muitos sobreviveram, mas a dependência cresceu.",
+          "effects": [
+            {
+              "type": "population_health",
+              "amount": 14,
+              "chance": 0.85,
+              "radius": -1,
+              "reason": "Sobreviveu à febre graças a uma cura poderosa."
+            },
+            {
+              "type": "trust",
+              "trust": 4.0,
+              "fear": -1.0,
+              "doubt": -1.6
+            },
+            {
+              "type": "population_faith",
+              "amount": 0.065,
+              "chance": 0.75,
+              "radius": -1,
+              "reason": "Sobreviveu ao acampamento dos febris."
+            },
+            {
+              "type": "memory",
+              "action": "heal",
+              "text": "A cura no acampamento virou promessa e dependência.",
+              "source": "divine"
+            }
+          ],
+          "chains": [
+            {
+              "id": "dependency_whisper",
+              "probability": 0.75,
+              "delay_min": 10,
+              "delay_max": 20
+            }
+          ]
+        }
+      ],
+      "timeout_text": "A febre cedeu sem milagre claro. A aldeia enterrou nomes e guardou medo.",
+      "timeout_effects": [
+        {
+          "type": "population_health",
+          "amount": -8,
+          "chance": 0.35,
+          "radius": -1,
+          "reason": "Carregou perdas após a febre."
+        },
+        {
+          "type": "trust",
+          "trust": -1.4,
+          "fear": 2.8,
+          "doubt": 2.0
+        }
+      ],
+      "timeout_chains": [
+        {
+          "id": "mourning_day",
+          "probability": 0.8,
+          "delay_min": 8,
+          "delay_max": 18
+        }
+      ]
+    },
+    "healers_circle": {
+      "title": "Círculo dos Curandeiros",
+      "description": "Curandeiros e devotos criam um costume de visitar enfermos antes dos rituais.",
+      "memory_text": "O Círculo dos Curandeiros nasceu da lembrança da febre.",
+      "chain": "faith",
+      "family": "culture",
+      "marker": "prayer",
+      "location": "shrine",
+      "severity": 1,
+      "duration": 14.0,
+      "cooldown": 90.0,
+      "chain_only": true,
+      "triggers": {
+        "required_building": "shrine"
+      },
+      "effects": [
+        {
+          "type": "population_health",
+          "amount": 3,
+          "chance": 0.35,
+          "radius": -1,
+          "reason": "Recebeu cuidado do círculo de curandeiros."
+        },
+        {
+          "type": "essence",
+          "amount": 4
+        },
+        {
+          "type": "trust",
+          "trust": 2.2,
+          "fear": -0.6,
+          "doubt": -0.8
+        },
+        {
+          "type": "memory",
+          "action": "ritual",
+          "text": "Curar virou costume antes de virar doutrina.",
+          "source": "village"
+        }
+      ],
+      "timeout_text": "O círculo se firmou como prática discreta."
+    },
+    "dependency_whisper": {
+      "title": "Dependência do Milagre",
+      "description": "Alguns deixam de preparar remédios porque esperam que o Sopro cure tudo.",
+      "memory_text": "A cura salvou vidas, mas ensinou parte da aldeia a esperar demais.",
+      "chain": "faith",
+      "family": "faith",
+      "marker": "spirit",
+      "location": "shrine",
+      "severity": 2,
+      "duration": 18.0,
+      "cooldown": 95.0,
+      "chain_only": true,
+      "effects": [
+        {
+          "type": "trust",
+          "trust": 1.0,
+          "fear": 0.5,
+          "doubt": -0.4
+        },
+        {
+          "type": "population_faith",
+          "amount": 0.03,
+          "chance": 0.45,
+          "radius": -1,
+          "reason": "Passou a esperar cura divina para qualquer dor."
+        }
+      ],
+      "timeout_text": "A dependência ficou pequena, mas perigosa. Futuras curas serão interpretadas com mais intensidade.",
+      "timeout_chains": [
+        {
+          "id": "skeptic_circle",
+          "probability": 0.35,
+          "delay_min": 12,
+          "delay_max": 24,
+          "conditions": {
+            "min_doubt": 28.0
+          }
+        }
+      ]
+    },
+    "mourning_day": {
+      "title": "Dia dos Nomes Baixos",
+      "description": "A aldeia passa um dia falando baixo pelos que quase se perderam.",
+      "memory_text": "O Dia dos Nomes Baixos guardou a tragédia sem encerrar o jogo.",
+      "chain": "memory",
+      "family": "culture",
+      "marker": "spirit",
+      "location": "shrine",
+      "severity": 1,
+      "duration": 16.0,
+      "cooldown": 110.0,
+      "chain_only": true,
+      "effects": [
+        {
+          "type": "essence",
+          "amount": 3
+        },
+        {
+          "type": "trust",
+          "trust": -0.2,
+          "fear": -0.6,
+          "doubt": 0.6
+        },
+        {
+          "type": "remember_all",
+          "text": "Falou baixo para lembrar os dias de febre.",
+          "chance": 0.55
+        },
+        {
+          "type": "memory",
+          "action": "ritual",
+          "text": "A aldeia aprendeu a transformar perdas em rito.",
+          "source": "village"
+        }
+      ],
+      "timeout_text": "O luto terminou, mas os nomes ficaram na cultura."
+    },
+    "ruin_exposed": {
+      "title": "Pedra com Sinais Antigos",
+      "description": "Uma chuva, uma fenda ou uma mudança no terreno revela marcas de uma civilização anterior.",
+      "memory_text": "A aldeia encontrou uma pedra que parecia lembrar um mundo anterior.",
+      "chain": "memory",
+      "family": "memory",
+      "marker": "ruin",
+      "location": "random_land",
+      "severity": 2,
+      "duration": 22.0,
+      "cooldown": 95.0,
+      "weight": 0.65,
+      "random_entry": true,
+      "triggers": {
+        "min_day": 2,
+        "min_action_count": {
+          "terrain": 4
+        }
+      },
+      "effects": [
+        {
+          "type": "essence",
+          "amount": 6
+        },
+        {
+          "type": "trust",
+          "trust": 0.8,
+          "fear": 2.0,
+          "doubt": 2.0
+        },
+        {
+          "type": "remember_all",
+          "text": "Viu sinais antigos em uma pedra recém-exposta.",
+          "chance": 0.45
+        }
+      ],
+      "responses": [
+        {
+          "actions": [
+            "growth",
+            "heal"
+          ],
+          "radius": 8,
+          "resolve_text": "O toque do Sopro fez musgo crescer nas marcas antigas. O povo chamou isso de lembrança viva.",
+          "effects": [
+            {
+              "type": "vegetation_area",
+              "amount": 0.18,
+              "fertility": 0.04,
+              "radius": 4
+            },
+            {
+              "type": "trust",
+              "trust": 1.8,
+              "fear": -0.4,
+              "doubt": -0.8
+            },
+            {
+              "type": "memory",
+              "action": "growth",
+              "text": "Musgo vivo cobriu sinais antigos sem apagá-los.",
+              "source": "divine"
+            }
+          ],
+          "chains": [
+            {
+              "id": "relic_argument",
+              "probability": 0.85,
+              "delay_min": 8,
+              "delay_max": 18
+            }
+          ]
+        }
+      ],
+      "timeout_text": "Ninguém entendeu a pedra. Isso não a tornou menos importante.",
+      "timeout_chains": [
+        {
+          "id": "relic_argument",
+          "probability": 0.7,
+          "delay_min": 6,
+          "delay_max": 14
+        }
+      ]
+    },
+    "relic_argument": {
+      "title": "Discussão sobre os Antigos",
+      "description": "Devotos e céticos discutem se a pedra pertence a outro povo, outro deus ou outro erro.",
+      "memory_text": "A pedra antiga dividiu interpretações, não a aldeia inteira.",
+      "chain": "faith",
+      "family": "faith",
+      "marker": "spirit",
+      "location": "village",
+      "severity": 2,
+      "duration": 20.0,
+      "cooldown": 100.0,
+      "chain_only": true,
+      "effects": [
+        {
+          "type": "trust",
+          "trust": -0.3,
+          "fear": 1.0,
+          "doubt": 3.0
+        },
+        {
+          "type": "population_faith",
+          "amount": -0.025,
+          "chance": 0.35,
+          "radius": -1,
+          "reason": "Questionou o significado dos sinais antigos."
+        }
+      ],
+      "responses": [
+        {
+          "actions": [
+            "rain",
+            "growth",
+            "heal"
+          ],
+          "radius": 10,
+          "resolve_text": "A intervenção não explicou a pedra, mas deu aos devotos um símbolo novo.",
+          "effects": [
+            {
+              "type": "trust",
+              "trust": 2.0,
+              "fear": 0.6,
+              "doubt": -1.6
+            },
+            {
+              "type": "population_faith",
+              "amount": 0.035,
+              "chance": 0.45,
+              "radius": -1,
+              "reason": "Viu o Sopro agir perto dos sinais antigos."
+            }
+          ],
+          "chains": [
+            {
+              "id": "prophet_birth",
+              "probability": 0.55,
+              "delay_min": 12,
+              "delay_max": 24,
+              "conditions": {
+                "required_building": "shrine"
+              }
+            }
+          ]
+        }
+      ],
+      "timeout_text": "A discussão terminou sem resposta. Os céticos ganharam palavras melhores.",
+      "timeout_effects": [
+        {
+          "type": "trust",
+          "trust": -0.5,
+          "fear": -0.2,
+          "doubt": 2.8
+        }
+      ],
+      "timeout_chains": [
+        {
+          "id": "skeptic_circle",
+          "probability": 0.65,
+          "delay_min": 8,
+          "delay_max": 16
+        }
+      ]
+    },
+    "prophet_birth": {
+      "title": "Nascimento de um Profeta",
+      "description": "Um habitante começa a repetir que a aldeia não foi a primeira a ouvir o Sopro.",
+      "memory_text": "Surgiu uma voz dizendo que o mundo antigo também teve divindades.",
+      "chain": "faith",
+      "family": "faith",
+      "marker": "prayer",
+      "location": "shrine",
+      "severity": 2,
+      "duration": 22.0,
+      "cooldown": 120.0,
+      "chain_only": true,
+      "effects": [
+        {
+          "type": "essence",
+          "amount": 7
+        },
+        {
+          "type": "trust",
+          "trust": 1.6,
+          "fear": 2.0,
+          "doubt": 0.8
+        },
+        {
+          "type": "population_faith",
+          "amount": 0.05,
+          "chance": 0.45,
+          "radius": -1,
+          "reason": "Ouviu o primeiro profeta falar do mundo anterior."
+        },
+        {
+          "type": "memory",
+          "action": "prophet",
+          "text": "O primeiro profeta ligou o Sopro às ruínas antigas.",
+          "source": "village"
+        }
+      ],
+      "timeout_text": "O profeta continua falando. Alguns escutam; outros apenas trabalham.",
+      "timeout_chains": [
+        {
+          "id": "skeptic_circle",
+          "probability": 0.35,
+          "delay_min": 14,
+          "delay_max": 28,
+          "conditions": {
+            "min_doubt": 32.0
+          }
+        }
+      ]
+    },
+    "skeptic_circle": {
+      "title": "Círculo dos Céticos",
+      "description": "Alguns habitantes passam a registrar causas naturais antes de aceitar milagres.",
+      "memory_text": "O Círculo dos Céticos nasceu não contra o Sopro, mas contra respostas fáceis.",
+      "chain": "faith",
+      "family": "faith",
+      "marker": "spirit",
+      "location": "storage",
+      "severity": 2,
+      "duration": 20.0,
+      "cooldown": 90.0,
+      "chain_only": true,
+      "effects": [
+        {
+          "type": "trust",
+          "trust": -0.6,
+          "fear": -0.5,
+          "doubt": 4.0
+        },
+        {
+          "type": "population_faith",
+          "amount": -0.05,
+          "chance": 0.45,
+          "radius": -1,
+          "reason": "Passou a buscar causa natural antes de chamar milagre."
+        },
+        {
+          "type": "memory",
+          "action": "skeptic",
+          "text": "A cultura ganhou uma tradição de dúvida.",
+          "source": "village"
+        }
+      ],
+      "responses": [
+        {
+          "actions": [
+            "heal",
+            "rain",
+            "growth"
+          ],
+          "radius": 10,
+          "resolve_text": "O milagre dividiu o círculo: uns anotaram, outros ajoelharam.",
+          "effects": [
+            {
+              "type": "trust",
+              "trust": 1.4,
+              "fear": 0.3,
+              "doubt": -1.2
+            },
+            {
+              "type": "population_faith",
+              "amount": 0.025,
+              "chance": 0.3,
+              "radius": -1,
+              "reason": "Mesmo cético, viu algo difícil de negar."
+            }
+          ]
+        }
+      ],
+      "timeout_text": "O círculo permaneceu. A descrença agora também faz parte da aldeia.",
+      "timeout_effects": [
+        {
+          "type": "trust",
+          "trust": -0.3,
+          "fear": -0.2,
+          "doubt": 1.8
+        }
+      ]
+    }
+  }
+}

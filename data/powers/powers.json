@@ -1,0 +1,27 @@
+{
+  "raise": {
+    "cost": 2.0
+  },
+  "lower": {
+    "cost": 2.0
+  },
+  "smooth": {
+    "cost": 4.0
+  },
+  "rain": {
+    "cost": 12.0,
+    "radius": 5,
+    "water_amount": 0.52,
+    "duration": 9.0
+  },
+  "growth": {
+    "cost": 9.0,
+    "radius": 4,
+    "strength": 0.34
+  },
+  "heal": {
+    "cost": 10.0,
+    "radius": 4,
+    "heal_amount": 42.0
+  }
+}

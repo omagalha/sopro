@@ -1,0 +1,10 @@
+{
+ "arquivo": "winter_birds.png",
+ "folha": [
+  48,
+  48
+ ],
+ "grade": 16,
+ "quadros": 9,
+ "nota": "passaros de vista lateral; funcionam em qualquer projecao"
+}

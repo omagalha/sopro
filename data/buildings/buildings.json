@@ -1,0 +1,44 @@
+{
+  "storage": {
+    "display_name": "Depósito de Pedra Clara",
+    "cost": {},
+    "build_required": 1,
+    "capacity": 0
+  },
+  "house": {
+    "display_name": "Casa de Palha",
+    "cost": {
+      "wood": 10,
+      "stone": 2
+    },
+    "build_required": 7,
+    "capacity": 6
+  },
+  "farm": {
+    "display_name": "Plantação de Vale",
+    "cost": {
+      "wood": 8,
+      "food": 2
+    },
+    "build_required": 9,
+    "capacity": 0
+  },
+  "well": {
+    "display_name": "Poço de Raiz",
+    "cost": {
+      "wood": 6,
+      "stone": 10
+    },
+    "build_required": 12,
+    "capacity": 0
+  },
+  "shrine": {
+    "display_name": "Santuário do Sopro",
+    "cost": {
+      "wood": 14,
+      "stone": 12
+    },
+    "build_required": 18,
+    "capacity": 0
+  }
+}

@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://cr6vo4ahvcoea"]
+
+[ext_resource type="Script" uid="uid://ffnqit7ow2iu" path="res://scripts/core/Main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://uivbx14lim0e" path="res://scripts/world/World.gd" id="2_world"]
+[ext_resource type="Script" uid="uid://ddock0w5fdna7" path="res://scripts/world/TerrainView.gd" id="3_terrain_view"]
+[ext_resource type="Script" uid="uid://e2xrn7s23nuo" path="res://scripts/world/WaterSystem.gd" id="4_water_system"]
+[ext_resource type="Script" uid="uid://bhg8ooohnm3si" path="res://scripts/weather/WeatherSystem.gd" id="5_weather_system"]
+[ext_resource type="Script" uid="uid://5hekvksccy3g" path="res://scripts/world/VegetationSystem.gd" id="6_vegetation_system"]
+[ext_resource type="Script" uid="uid://cwnn65ugrnrsf" path="res://scripts/buildings/BuildingManager.gd" id="7_building_manager"]
+[ext_resource type="Script" uid="uid://ch5lx8te4bnbt" path="res://scripts/resources/ResourceManager.gd" id="8_resource_manager"]
+[ext_resource type="Script" uid="uid://cm3brjr2wvebr" path="res://scripts/agents/VillagerManager.gd" id="9_villager_manager"]
+[ext_resource type="Script" uid="uid://6yv4we2irvjb" path="res://scripts/culture/WorldMemorySystem.gd" id="10_world_memory"]
+[ext_resource type="Script" uid="uid://dtknucrj10vsd" path="res://scripts/core/SimulationClock.gd" id="11_clock"]
+[ext_resource type="Script" uid="uid://nfw3kqomwm7" path="res://scripts/weather/DayNightSystem.gd" id="12_day_night"]
+[ext_resource type="Script" uid="uid://c0iuermy3uowq" path="res://scripts/ui/CameraController.gd" id="13_camera"]
+[ext_resource type="Script" uid="uid://codqtbef8k1fo" path="res://scripts/ui/HUD.gd" id="14_hud"]
+[ext_resource type="Script" uid="uid://sdmwuewwrkg3" path="res://scripts/events/EventSystem.gd" id="15_event_system"]
+[ext_resource type="Script" uid="uid://dedh1w5kkmbbg" path="res://scripts/save/SaveManager.gd" id="16_save_manager"]
+[ext_resource type="Script" uid="uid://dhnive7asuhvq" path="res://scripts/tutorial/TutorialSystem.gd" id="17_tutorial_system"]
+[ext_resource type="Script" uid="uid://j5mg1qvf08j2" path="res://scripts/culture/CultureSystem.gd" id="18_culture_system"]
+[ext_resource type="Script" uid="uid://dwjkdgkadmirm" path="res://scripts/ui/VisualFeedbackSystem.gd" id="19_visual_feedback"]
+
+[node name="Main" type="Node2D" unique_id=952728595]
+script = ExtResource("1_main")
+
+[node name="World" type="Node2D" parent="." unique_id=1091190389]
+script = ExtResource("2_world")
+
+[node name="TerrainView" type="Node2D" parent="World" unique_id=661392265]
+script = ExtResource("3_terrain_view")
+
+[node name="WaterSystem" type="Node" parent="World" unique_id=1676154770]
+script = ExtResource("4_water_system")
+
+[node name="WeatherSystem" type="Node" parent="World" unique_id=729459669]
+script = ExtResource("5_weather_system")
+
+[node name="VegetationSystem" type="Node" parent="World" unique_id=825866589]
+script = ExtResource("6_vegetation_system")
+
+[node name="BuildingManager" type="Node2D" parent="World" unique_id=2028091271]
+z_index = 10
+script = ExtResource("7_building_manager")
+
+[node name="ResourceManager" type="Node2D" parent="World" unique_id=1965253737]
+z_index = 12
+script = ExtResource("8_resource_manager")
+
+[node name="VillagerManager" type="Node2D" parent="World" unique_id=269885600]
+z_index = 20
+script = ExtResource("9_villager_manager")
+
+[node name="WorldMemorySystem" type="Node" parent="World" unique_id=1380818012]
+script = ExtResource("10_world_memory")
+
+[node name="CultureSystem" type="Node" parent="World" unique_id=928942124]
+script = ExtResource("18_culture_system")
+
+[node name="EventSystem" type="Node2D" parent="World" unique_id=1114881004]
+z_index = 30
+script = ExtResource("15_event_system")
+
+[node name="VisualFeedbackSystem" type="Node2D" parent="World" unique_id=953279246]
+z_index = 55
+script = ExtResource("19_visual_feedback")
+
+[node name="SaveManager" type="Node" parent="." unique_id=1212967656]
+script = ExtResource("16_save_manager")
+
+[node name="TutorialSystem" type="Node" parent="." unique_id=41963976]
+script = ExtResource("17_tutorial_system")
+
+[node name="SimulationClock" type="Node" parent="." unique_id=890602299]
+script = ExtResource("11_clock")
+
+[node name="DayNightSystem" type="CanvasLayer" parent="." unique_id=1444792301]
+script = ExtResource("12_day_night")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=27088650]
+zoom = Vector2(0.95, 0.95)
+script = ExtResource("13_camera")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=660711095]
+script = ExtResource("14_hud")

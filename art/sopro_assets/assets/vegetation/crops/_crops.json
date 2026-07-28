@@ -1,0 +1,11 @@
+{
+ "arquivo": "lpc_crops_v2.png",
+ "folha": [
+  1024,
+  1024
+ ],
+ "grade": 32,
+ "blocos": "3 blocos de 9 linhas, separados por linhas vazias (0, 10, 20, 30-31)",
+ "celulas_com_conteudo": 385,
+ "nota": "projecao ortogonal top-down; usar plantas individuais em pe, nao os tiles de solo"
+}
